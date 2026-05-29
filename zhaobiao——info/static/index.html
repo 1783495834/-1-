@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>招投标关键词采集</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="toolbar">
+      <div class="field">
+        <label for="keywords">关键词</label>
+        <input id="keywords" type="text" value="数字化 档案、库房">
+      </div>
+      <div class="field compact">
+        <label for="startDate">开始日期</label>
+        <input id="startDate" type="date">
+      </div>
+      <div class="field compact">
+        <label for="endDate">结束日期</label>
+        <input id="endDate" type="date">
+      </div>
+      <label class="check">
+        <input id="polite" type="checkbox" checked>
+        <span>温和采集</span>
+      </label>
+      <button id="crawlBtn" type="button">采集</button>
+    </section>
+
+    <section class="status-line">
+      <span id="statusText">等待采集</span>
+      <span id="runId"></span>
+    </section>
+
+    <section class="tabs" aria-label="结果分类">
+      <button class="tab active" data-category="bid" type="button">招标信息 <span id="countBid">0</span></button>
+      <button class="tab" data-category="win" type="button">中标信息 <span id="countWin">0</span></button>
+      <button class="tab" data-category="intent" type="button">意向公告 <span id="countIntent">0</span></button>
+      <a id="downloadLink" class="download" href="#" aria-disabled="true">下载 CSV</a>
+    </section>
+
+    <section class="table-shell">
+      <table>
+        <thead>
+          <tr>
+            <th>标题</th>
+            <th>关键词</th>
+            <th>日期</th>
+            <th>金额</th>
+            <th>招标单位</th>
+            <th>中标单位</th>
+            <th>代理机构</th>
+            <th>项目编号</th>
+            <th>省份</th>
+            <th>详情</th>
+          </tr>
+        </thead>
+        <tbody id="resultBody">
+          <tr><td colspan="10" class="empty">暂无数据</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="pager">
+      <button id="prevPage" type="button">上一页</button>
+      <span id="pageText">第 1 页</span>
+      <button id="nextPage" type="button">下一页</button>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
